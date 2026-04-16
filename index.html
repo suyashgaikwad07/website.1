@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Suyash Gaikwad portfolio - BCS student focused on Python development, cybersecurity, and practical web solutions." />
+  <title>Suyash Gaikwad | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f7f6f2;
+      --surface: #fbfbf9;
+      --surface-2: #f1efe9;
+      --text: #1f2328;
+      --muted: #666f79;
+      --border: rgba(31, 35, 40, 0.12);
+      --primary: #0d6b72;
+      --primary-strong: #0a5258;
+      --primary-soft: rgba(13, 107, 114, 0.10);
+      --shadow: 0 18px 45px rgba(22, 28, 35, 0.08);
+      --card-shadow: 0 12px 28px rgba(22, 28, 35, 0.06);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141b;
+      --surface: #151c24;
+      --surface-2: #1b2430;
+      --text: #edf2f7;
+      --muted: #96a3b5;
+      --border: rgba(255, 255, 255, 0.10);
+      --primary: #6bc5ca;
+      --primary-strong: #8fdde1;
+      --primary-soft: rgba(107, 197, 202, 0.12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --card-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: radial-gradient(circle at top right, rgba(107,197,202,0.12), transparent 28%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video,
+    canvas,
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 1rem;
+      background: var(--primary);
+      color: white;
+      padding: .8rem 1rem;
+      border-radius: 12px;
+      z-index: 2000;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #fff;
+      font-weight: 900;
+      box-shadow: var(--card-shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .95rem;
+      transition: color .25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .icon-btn,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-btn {
+      display: none;
+      padding: 0 .9rem;
+      gap: .55rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid transparent;
+      padding: .95rem 1.25rem;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-strong);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: .95rem 1.25rem;
+      border-radius: 16px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+    }
+
+    main section {
+      padding: 5.5rem 0;
+    }
+
+    .hero,
+    #about,
+    #skills,
+    #projects,
+    #contact {
+      scroll-margin-top: 90px;
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .45rem .8rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero .lead {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-points span {
+      padding: .65rem .9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.55rem;
+      font-family: 'Cabinet Grotesk', sans-serif;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: .85rem;
+    }
+
+    .section-copy {
+      max-width: 62ch;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1.6rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem 1.1rem;
+    }
+
+    .mini-card h4 {
+      margin-bottom: .35rem;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.25rem;
+    }
+
+    .skill-box p {
+      color: var(--muted);
+      margin-top: .6rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-tag {
+      align-self: flex-start;
+      padding: .45rem .8rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .project p,
+    .project li,
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .project ul {
+      padding-left: 1rem;
+      display: grid;
+      gap: .45rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .small-link {
+      font-weight: 700;
+      color: var(--primary-strong);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: .95rem;
+      align-items: flex-start;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+    }
+
+    .contact-item .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary-strong);
+      font-weight: 900;
+      flex: 0 0 42px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-panel {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 0 0 1rem;
+    }
+
+    .mobile-panel a {
+      display: block;
+      padding: .9rem 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 1.25rem, var(--max));
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .nav-links,
+      .nav-actions .resume-link {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .mobile-panel.open {
+        display: block;
+      }
+
+      main section {
+        padding: 4rem 0;
+      }
+
+      .hero {
+        padding: 2rem 0 3rem;
+      }
+
+      .hero-grid,
+      .projects-grid,
+      .skills,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.1rem, 9vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .hero .lead {
+        font-size: 1rem;
+      }
+
+      .hero-card .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 7vw, 2.3rem);
+      }
+
+      .panel,
+      .project,
+      .skill-box,
+      .mini-card {
+        padding: 1.1rem;
+      }
+
+      .cta-btn,
+      .ghost-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-points {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-points span {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-card .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-item {
+        flex-direction: column;
+      }
+
+      .project-links {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        font-size: 15px;
+      }
+
+      .container {
+        width: min(100% - 1rem, var(--max));
+      }
+
+      .brand span:last-child {
+        font-size: .95rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .icon-btn,
+      .menu-btn {
+        min-width: 40px;
+        min-height: 40px;
+        border-radius: 12px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .panel,
+      .project,
+      .skill-box {
+        border-radius: 22px;
+      }
+
+      footer {
+        padding: 1.5rem 0 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Suyash Gaikwad home">
+        <span class="brand-mark">SG</span>
+        <span>Suyash Gaikwad</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="ghost-btn resume-link" href="#projects">View Work</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="true">☼</button>
+        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">☰ Menu</button>
+      </div>
+    </div>
+
+    <div class="container mobile-panel" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Python • Cybersecurity • Web Development</span>
+          <h1>Building practical projects that solve real problems.</h1>
+          <p class="lead">I am Suyash, a BCS student from Maharashtra focused on Python development, security thinking, and clean web experiences. This redesign highlights the biggest ROI for a student portfolio: three strong projects, clear positioning, and direct contact options.</p>
+
+          <div class="hero-points">
+            <span>Internship-ready portfolio</span>
+            <span>3 focused projects</span>
+            <span>Simple recruiter path</span>
+          </div>
+
+          <div style="display:flex; gap:.9rem; flex-wrap:wrap;">
+            <a class="cta-btn" href="#projects">See 3 Projects</a>
+            <a class="ghost-btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Portfolio summary">
+          <p class="muted">Recommended portfolio strategy</p>
+          <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top:.35rem;">Less projects, stronger proof.</h2>
+          <p class="section-copy" style="margin: .8rem 0 0;">Instead of many sample cards, this layout pushes three projects that each show a different hiring signal: technical depth, practical problem solving, and security mindset.</p>
+
+          <div class="stat-grid">
+            <div class="stat"><strong>01</strong><span class="muted">Technical project</span></div>
+            <div class="stat"><strong>02</strong><span class="muted">Useful system build</span></div>
+            <div class="stat"><strong>03</strong><span class="muted">Security-focused tool</span></div>
+            <div class="stat"><strong>3</strong><span class="muted">Easy contact methods</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="panel">
+          <p class="eyebrow" style="margin-bottom:1rem;">About me</p>
+          <h2 class="section-title">Focused on useful software and security-first thinking.</h2>
+          <p class="section-copy">My interest in tech started with understanding how systems work behind the scenes. That curiosity grew into Python programming, logic building, web development, and cybersecurity exploration.</p>
+          <p class="muted">I enjoy turning raw ideas into tools that are practical, organized, and easier to use. My goal is to grow as a developer who can build clean products and also think about vulnerabilities, system behavior, and reliability.</p>
+        </div>
+
+        <div class="stack">
+          <div class="mini-card">
+            <h4>Education</h4>
+            <p class="muted">Bachelor of Computer Science (BCS)</p>
+          </div>
+          <div class="mini-card">
+            <h4>Current focus</h4>
+            <p class="muted">Python projects, secure app ideas, responsive websites, and internship-ready portfolio work.</p>
+          </div>
+          <div class="mini-card">
+            <h4>What recruiters should see</h4>
+            <p class="muted">Clear communication, real project output, and the ability to build with both logic and usability in mind.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Core strengths</h2>
+        <p class="section-copy">These skills support the three-project strategy below: one system project, one web project, and one security-flavored tool.</p>
+
+        <div class="skills">
+          <article class="skill-box">
+            <h3>Python Development</h3>
+            <p>Automation, structured data handling, CLI tools, logic building, and backend-style problem solving.</p>
+          </article>
+
+          <article class="skill-box">
+            <h3>Cybersecurity Mindset</h3>
+            <p>Network basics, vulnerability awareness, secure thinking, and ethical use of testing concepts.</p>
+          </article>
+
+          <article class="skill-box">
+            <h3>Web Development</h3>
+            <p>Responsive HTML, CSS, JavaScript, portfolio design, and landing pages that communicate clearly.</p>
+          </article>
+
+          <article class="skill-box">
+            <h3>Problem Solving</h3>
+            <p>Breaking ideas into smaller systems, improving flows, and building simple interfaces for real use.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">3 biggest ROI projects</h2>
+        <p class="section-copy">A focused portfolio with three strong projects is easier to scan and more persuasive than many weak samples. Each project below is written to show role, purpose, and skills clearly.</p>
+
+        <div class="projects-grid">
+          <article class="project">
+            <span class="project-tag">Project 1 · Best proof of logic</span>
+            <h3>Student Record System</h3>
+            <p>A structured application for managing student records, attendance, and grade calculations with organized data flow.</p>
+            <ul>
+              <li>Shows Python logic, CRUD-style thinking, and JSON data handling.</li>
+              <li>Good for internships because it demonstrates practical software structure.</li>
+              <li>You should attach GitHub, screenshots, and a short feature demo.</li>
+            </ul>
+            <div class="project-links">
+              <a class="small-link" href="#contact">Add GitHub link</a>
+              <a class="small-link" href="#contact">Add demo images</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="project-tag">Project 2 · Best practical web project</span>
+            <h3>Responsive Portfolio / Service Website</h3>
+            <p>A polished website project that proves front-end design, responsive layout, section hierarchy, and personal branding.</p>
+            <ul>
+              <li>Useful for freelancing because clients can instantly judge your design quality.</li>
+              <li>Shows HTML, CSS, JavaScript, and mobile responsiveness.</li>
+              <li>Can become your live public portfolio and service landing page.</li>
+            </ul>
+            <div class="project-links">
+              <a class="small-link" href="#home">Live portfolio section</a>
+              <a class="small-link" href="#contact">Add case study</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="project-tag">Project 3 · Best security angle</span>
+            <h3>Network Vulnerability Scanner</h3>
+            <p>A lightweight Python-based scanner concept for learning about open ports, local subnet discovery, and basic configuration checks.</p>
+            <ul>
+              <li>Shows cybersecurity interest without needing a huge enterprise tool.</li>
+              <li>Lets you explain sockets, scanning logic, reporting, and ethical limitations.</li>
+              <li>Strong fit for Python + cybersecurity positioning.</li>
+            </ul>
+            <div class="project-links">
+              <a class="small-link" href="#contact">Add GitHub link</a>
+              <a class="small-link" href="#contact">Add disclaimer</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="panel contact-card">
+          <p class="eyebrow" style="margin-bottom:1rem;">Contact</p>
+          <h2 class="section-title">3 contact methods I suggest</h2>
+          <p class="section-copy">For a student developer portfolio, the highest-value contact setup is simple: professional email, GitHub for proof of work, and LinkedIn for recruiter visibility.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon">@</div>
+              <div>
+                <strong>Email</strong>
+                <p>Use your real professional email here, for example: yourname.dev@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon">GH</div>
+              <div>
+                <strong>GitHub</strong>
+                <p>Add your main GitHub profile so recruiters can verify code, commits, and project quality.</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon">in</div>
+              <div>
+                <strong>LinkedIn</strong>
+                <p>Add LinkedIn for internships, networking, and easier recruiter contact.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="font-size: 1.7rem; margin-bottom: 1rem;">Quick contact card</h3>
+          <div class="stack">
+            <div class="mini-card">
+              <h4>Best contact line</h4>
+              <p class="muted">Actively seeking internships, freelance work, and opportunities in Python, web development, and cybersecurity.</p>
+            </div>
+
+            <div class="mini-card">
+              <h4>Suggested links to add</h4>
+              <p class="muted">Email, GitHub profile, LinkedIn profile, and optionally a downloadable resume.</p>
+            </div>
+
+            <div class="mini-card">
+              <h4>Important note</h4>
+              <p class="muted">If you do not have LinkedIn yet, create it first. For hiring, email + GitHub + LinkedIn is stronger than a fake contact form.</p>
+            </div>
+
+            <a class="cta-btn" href="mailto:yourname.dev@gmail.com">Use email as main CTA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Suyash Gaikwad. Redesigned portfolio focused on clarity, proof, and recruiter-friendly contact.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.querySelector('[data-theme-toggle]');
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = systemDark ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+
+      const syncTheme = () => {
+        const dark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.textContent = dark ? '☼' : '☾';
+      };
+
+      syncTheme();
+
+      themeBtn.addEventListener('click', () => {
+        theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        syncTheme();
+      });
+
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
